@@ -1,0 +1,410 @@
+:root {
+  --bg: #f0f4e8;
+  --bg-2: #fff5e8;
+  --card: rgba(255, 255, 255, 0.9);
+  --surface: #ffffff;
+  --text: #1b1f2a;
+  --muted: #5d6779;
+  --line: rgba(20, 28, 45, 0.12);
+  --green: #147a5b;
+  --red: #c24747;
+  --accent: #ef8a1f;
+  --link: #1e4f9a;
+  --btn-bg: #1e4f9a;
+  --btn-text: #ffffff;
+  --shadow: 0 8px 26px rgba(29, 43, 72, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1624;
+  --bg-2: #101a2a;
+  --card: rgba(18, 27, 42, 0.9);
+  --surface: #152032;
+  --text: #e7edf8;
+  --muted: #9fb0c7;
+  --line: rgba(168, 183, 210, 0.24);
+  --green: #4fd3a4;
+  --red: #ff8d8d;
+  --accent: #f3b24b;
+  --link: #8cb4ff;
+  --btn-bg: #2d66d3;
+  --btn-text: #f4f8ff;
+  --shadow: 0 10px 28px rgba(5, 9, 17, 0.44);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 8% 10%, rgba(20, 122, 91, 0.12), transparent 32%),
+    radial-gradient(circle at 90% 80%, rgba(239, 138, 31, 0.16), transparent 35%),
+    linear-gradient(135deg, var(--bg), var(--bg-2));
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", sans-serif;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.app-shell {
+  width: min(1200px, 94vw);
+  margin: 1.2rem auto 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.topbar,
+.card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  padding: 1rem 1.1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.username-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.profile-badge {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-family: "Space Grotesk", sans-serif;
+  flex: 0 0 auto;
+}
+
+.profile-badge.active {
+  background: var(--text);
+  color: var(--surface);
+}
+
+input,
+button {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+}
+
+input {
+  min-width: 220px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+button {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+button.theme-toggle {
+  border-style: dashed;
+}
+
+button.danger {
+  background: var(--red);
+}
+
+button.active {
+  background: var(--green);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.tabs a {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tabs a.active {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.page-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.hero {
+  gap: 0.7rem;
+}
+
+.search-block {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.autocomplete {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.autocomplete li {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.autocomplete li:last-child {
+  border-bottom: none;
+}
+
+.split-list {
+  grid-template-columns: 1fr;
+}
+
+.split-list > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.7rem;
+}
+
+.kpis p {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.6rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.kpis span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 690px;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.45rem;
+}
+
+td small {
+  display: block;
+  color: var(--muted);
+}
+
+.chart-box {
+  height: 420px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.5rem;
+}
+
+.timeframe-row,
+.row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.verified-pill {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(20, 122, 91, 0.12);
+  color: var(--green);
+}
+
+.trade-box label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.trade-box input {
+  max-width: 180px;
+}
+
+.link-btn {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  background: var(--surface);
+}
+
+.user-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.user-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.65rem;
+  background: var(--surface);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 31, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: min(800px, 95vw);
+  max-height: 85vh;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.modal ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.copy-tools {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.65rem;
+  display: grid;
+  gap: 0.45rem;
+  background: var(--surface);
+}
+
+.copy-tools label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.copy-tools input {
+  max-width: 220px;
+}
+
+.error-banner {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.pos {
+  color: var(--green);
+}
+
+.neg {
+  color: var(--red);
+}
+
+@media (min-width: 900px) {
+  .split-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+}

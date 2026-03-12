@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Stock Market Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <main class="dashboard">
+    <header class="hero">
+      <p class="eyebrow">Live Overview</p>
+      <h1>Indian Stock Market</h1>
+      <p class="subtitle">Track NIFTY 50, SENSEX, key sector leaders, and market heatmap in one place.</p>
+      <p class="time" id="market-time">Loading India time...</p>
+    </header>
+
+    <section class="panel">
+      <h2>Major Indices</h2>
+      <div class="widget-wrap">
+        <div class="tradingview-widget-container" id="indices-widget"></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Top Indian Stocks</h2>
+        <div class="widget-wrap">
+          <div class="tradingview-widget-container" id="stocks-widget"></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Market Heatmap</h2>
+        <div class="widget-wrap">
+          <div class="tradingview-widget-container" id="heatmap-widget"></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Data powered by TradingView widgets. Delayed quotes may apply.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

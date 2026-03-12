@@ -1,0 +1,123 @@
+:root {
+  --bg-1: #f3f7ea;
+  --bg-2: #fff6eb;
+  --ink: #1a1d26;
+  --muted: #5e677b;
+  --card: rgba(255, 255, 255, 0.8);
+  --stroke: rgba(26, 29, 38, 0.12);
+  --shadow: 0 10px 30px rgba(31, 36, 49, 0.08);
+  --accent: #0b6e4f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 10% 20%, var(--bg-1), var(--bg-2));
+  min-height: 100vh;
+}
+
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(11, 110, 79, 0.18), transparent 35%),
+    radial-gradient(circle at 5% 80%, rgba(255, 140, 66, 0.2), transparent 40%);
+}
+
+.dashboard {
+  position: relative;
+  width: min(1100px, 92vw);
+  margin: 28px auto;
+  display: grid;
+  gap: 20px;
+}
+
+.hero,
+.panel {
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 26px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+h1 {
+  margin-top: 6px;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+.time {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel h2 {
+  margin-bottom: 14px;
+  font-size: 1.2rem;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+.widget-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  min-height: 340px;
+  background: #fff;
+}
+
+#indices-widget .tradingview-widget-container__widget {
+  min-height: 360px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding-bottom: 8px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
